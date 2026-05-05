@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Predictor For Singapore Employees</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .header-image {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header-image svg {
+            width: 200px;
+            height: 150px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #38a169;
+            background: #f0fff4;
+            border-radius: 10px;
+            border: 2px solid #9ae6b4;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        #result.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .error {
+            color: #e53e3e !important;
+            background: #fff5f5 !important;
+            border-color: #fc8181 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="header-image">
+            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="coinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffed4e;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="billGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#48bb78;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#38a169;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Money bills -->
+                <rect x="30" y="50" width="70" height="40" rx="4" fill="url(#billGrad)" opacity="0.9"/>
+                <rect x="35" y="55" width="60" height="5" rx="2" fill="#fff" opacity="0.3"/>
+                <circle cx="65" cy="70" r="8" fill="#fff" opacity="0.4"/>
+                <text x="65" y="73" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">$</text>
+
+                <rect x="50" y="60" width="70" height="40" rx="4" fill="url(#billGrad)" opacity="0.95"/>
+                <rect x="55" y="65" width="60" height="5" rx="2" fill="#fff" opacity="0.3"/>
+                <circle cx="85" cy="80" r="8" fill="#fff" opacity="0.4"/>
+                <text x="85" y="83" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">$</text>
+
+                <!-- Coins -->
+                <circle cx="140" cy="70" r="18" fill="url(#coinGrad)" stroke="#d4a017" stroke-width="2"/>
+                <text x="140" y="77" font-size="16" fill="#d4a017" text-anchor="middle" font-weight="bold">$</text>
+
+                <circle cx="160" cy="90" r="15" fill="url(#coinGrad)" stroke="#d4a017" stroke-width="2"/>
+                <text x="160" y="96" font-size="14" fill="#d4a017" text-anchor="middle" font-weight="bold">$</text>
+
+                <circle cx="125" cy="95" r="12" fill="url(#coinGrad)" stroke="#d4a017" stroke-width="2"/>
+                <text x="125" y="100" font-size="12" fill="#d4a017" text-anchor="middle" font-weight="bold">$</text>
+            </svg>
+        </div>
+        <h2>Salary Predictor</h2>
+        <p class="subtitle">Predict salaries for Singapore employees</p>
+
+        <div class="form-group">
+            <label for="Age">Age</label>
+            <input type="number" id="Age" placeholder="Enter your age" min="18" max="100">
+        </div>
+
+        <div class="form-group">
+            <label for="Department">Department</label>
+            <select id="Department">
+                <option value="">Select department</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Sales</option>
+                <option>Finance</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Education">Education Level</label>
+            <select id="Education">
+                <option value="">Select education level</option>
+                <option>Bachelor</option>
+                <option>Master</option>
+                <option>PhD</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="YearsExperience">Years of Experience</label>
+            <input type="number" id="YearsExperience" placeholder="Enter years of experience" min="0" max="50" step="0.5">
+        </div>
+
+        <button onclick="predict()">Predict Salary</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+function predict() {
+    const resultDiv = document.getElementById("result");
+
+    const data = {
+        Age: parseInt(document.getElementById("Age").value),
+        Department: document.getElementById("Department").value,
+        Education: document.getElementById("Education").value,
+        YearsExperience: parseFloat(document.getElementById("YearsExperience").value)
+    };
+
+    if (!data.Age || !data.Department || !data.Education || isNaN(data.YearsExperience)) {
+        resultDiv.innerHTML = "⚠️ Please fill in all fields";
+        resultDiv.className = "error show";
+        return;
+    }
+
+    fetch('/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+        resultDiv.innerHTML = "💵 Predicted Salary: $" + res.predicted_salary.toFixed(2);
+        resultDiv.className = "show";
+    })
+    .catch(err => {
+        resultDiv.innerHTML = "❌ Error: " + err;
+        resultDiv.className = "error show";
+    });
+}
+</script>
+
+</body>
+</html>
